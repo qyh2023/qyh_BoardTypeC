@@ -24,7 +24,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-// # include "bmi088.h"
+# include "bmi088.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -96,7 +96,7 @@ int main(void)
   MX_SPI1_Init();
   MX_TIM6_Init();
   /* USER CODE BEGIN 2 */
-  // bmi088_init();
+  bmi088_init();
   HAL_TIM_Base_Start_IT(&htim6);
   /* USER CODE END 2 */
 
@@ -163,7 +163,6 @@ void SystemClock_Config(void)
 }
 
 /* USER CODE BEGIN 4 */
-/*
 void bmi088_init(void) {
   // Soft Reset ACCEL
   BMI088_ACCEL_NS_L();
@@ -184,7 +183,7 @@ void bmi088_init(void) {
   HAL_Delay(1);
   BMI088_ACCEL_NS_H();
 }
-*/
+
 
 float linear_map(float x, float in_min, float in_max, float out_min, float out_max)
 {

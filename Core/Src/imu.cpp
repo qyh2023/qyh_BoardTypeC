@@ -51,7 +51,7 @@ void IMU::acc_calculate() {
     }
 
     // 2. 读取acc0x12寄存器中的6位acc数据
-    //bmi088_accel_read_reg(0x12, rx_data_acc, 6);
+    bmi088_accel_read_reg(0x12, rx_data_acc, 6);
     uint8_t ACC_X_LSB = rx_data_acc[0];
     uint8_t ACC_X_MSB = rx_data_acc[1];
     uint8_t ACC_Y_LSB = rx_data_acc[2];

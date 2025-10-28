@@ -36,7 +36,9 @@ add_executable(${CMAKE_PROJECT_NAME}
         Core/Src/bmi088.c
         Core/Src/imu.cpp
         Core/Inc/imu.h
-        Core/Src/callback.cpp)
+        Core/Src/callback.cpp
+        Core/Inc/remote_ctrl.h
+        Core/Src/remote_ctrl.cpp)
 
 # Add STM32CubeMX generated sources
 add_subdirectory(cmake/stm32cubemx)

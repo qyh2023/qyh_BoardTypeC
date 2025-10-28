@@ -18,8 +18,10 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+#include "dma.h"
 #include "spi.h"
 #include "tim.h"
+#include "usart.h"
 #include "gpio.h"
 
 /* Private includes ----------------------------------------------------------*/
@@ -49,6 +51,7 @@
 uint8_t rx_data_acc[6];
 uint8_t rx_data_gyro[6];
 uint8_t raw_range;
+uint8_t rx_buff[18] = {0};
 
 /* USER CODE END PV */
 
@@ -93,11 +96,14 @@ int main(void)
 
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
+  MX_DMA_Init();
   MX_SPI1_Init();
   MX_TIM6_Init();
+  MX_USART3_UART_Init();
   /* USER CODE BEGIN 2 */
   bmi088_init();
   HAL_TIM_Base_Start_IT(&htim6);
+  HAL_UARTEx_ReceiveToIdle_DMA(&huart3, rx_buff, 18);  // uart3 直接写入 rx_buff
   /* USER CODE END 2 */
 
   /* Infinite loop */

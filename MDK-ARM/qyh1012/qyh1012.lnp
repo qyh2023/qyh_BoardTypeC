@@ -9,6 +9,9 @@
 "qyh1012\imu.o"
 "qyh1012\callback.o"
 "qyh1012\bmi088.o"
+"qyh1012\usart.o"
+"qyh1012\dma.o"
+"qyh1012\remote_ctrl.o"
 "qyh1012\stm32f4xx_hal_spi.o"
 "qyh1012\stm32f4xx_hal_rcc.o"
 "qyh1012\stm32f4xx_hal_rcc_ex.o"
@@ -25,6 +28,7 @@
 "qyh1012\stm32f4xx_hal_exti.o"
 "qyh1012\stm32f4xx_hal_tim.o"
 "qyh1012\stm32f4xx_hal_tim_ex.o"
+"qyh1012\stm32f4xx_hal_uart.o"
 "qyh1012\system_stm32f4xx.o"
 --strict --scatter "qyh1012\qyh1012.sct"
 --summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
